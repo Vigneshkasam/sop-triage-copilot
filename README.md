@@ -34,3 +34,18 @@ Benchmarked via `python -m eval.benchmark_ablation` across **30 noisy billing qu
 - **Trade-Off:** Local CPU Cross-Encoder re-ranking adds ~271 ms p95 (minor relative to 1–3s LLM synthesis) to gain +10 pp Recall@1 and eliminate deprecated policy citations.
 - **Rank-1 Misses (3/30):** `RET-03`, `RET-08`, and `RET-11` ranked an adjacent SOP #1 due to keyword overlap (*downgrade/cancel*), with all 3 recovering the target SOP within Top-3 (`top_k=4`).
 
+## Quickstart
+
+### 1. Setup
+```bash
+git clone https://github.com/Vigneshkasam/sop-triage-copilot.git
+cd sop-triage-copilot
+python -m venv .venv
+
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+```
