@@ -1,0 +1,7 @@
+{
+  "retrieval_cases": 30,
+  "recall_at_1": 0.9,
+  "recall_at_4": 1.0,
+  "mrr": 0.939,
+  "deprecated_v1_leaks": 0
+}

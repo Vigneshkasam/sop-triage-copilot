@@ -1,0 +1,22 @@
+# Secrets (keep .env.example tracked)
+.env
+
+# Local SQLite databases & WAL/SHM journal files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Local Qdrant vector store
+qdrant_sop_db/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local scratch scripts & OS files
+test_live.py
+.DS_Store
+Thumbs.db

@@ -1,0 +1,266 @@
+{
+  "retrieval_cases": [
+    {
+      "id": "RET-01",
+      "description": "v1 vs v2 trap: 45-day monthly refund citing legacy 60-day rule",
+      "query": "I want a $120 refund for my Pro Monthly charge from 45 days ago. Your old policy said 60 days.",
+      "expected_doc_id": "SOP-BILL-001",
+      "expected_version": "2.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-02",
+      "description": "v1 vs v2 trap: customer expects $140 auto-approval without manager review",
+      "query": "My refund is $140 which is under the $150 auto-approve limit, why do u need manager review?",
+      "expected_doc_id": "SOP-BILL-001",
+      "expected_version": "2.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-03",
+      "description": "v1 vs v2 trap: prorated mid-cycle refund for voluntary downgrade",
+      "query": "Can I get a prorated mid cycle refnd if I downgrade from Pro to Free today?",
+      "expected_doc_id": "SOP-BILL-001",
+      "expected_version": "2.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-04",
+      "description": "Annual plan refund within 30-day window and >$50 HITL rule",
+      "query": "We bought the Pro Annual plan 10 days ago for $99 and want a full refund back to our original card.",
+      "expected_doc_id": "SOP-BILL-001",
+      "expected_version": "2.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-05",
+      "description": "Non-refundable onboarding fee and consumed API overage credits",
+      "query": "pls refund our one-time onboarding setup fee and the api overage creds we used last week",
+      "expected_doc_id": "SOP-BILL-001",
+      "expected_version": "2.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-06",
+      "description": "Refund to different card and recurring monthly renewal eligibility",
+      "query": "My monthly renewl just billed yesterday, can u send the refund to my new debit card instead of the original card?",
+      "expected_doc_id": "SOP-BILL-001",
+      "expected_version": "2.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-07",
+      "description": "Pending authorization hold vs settled duplicate charge",
+      "query": "I see two $49 charges from yesterday, one pending and one settled. Refund the duplicate.",
+      "expected_doc_id": "SOP-BILL-002",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-08",
+      "description": "Confirmed settled duplicate charge within 24 hours",
+      "query": "Both $49 renewal charges cleared on my credit card within two hours. Refund the extra one without cancelling.",
+      "expected_doc_id": "SOP-BILL-002",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-09",
+      "description": "Noisy phrasing: bank hold drop timeline",
+      "query": "ugh got doble charged on my statement!! one says pending hold, how many busness days til it drops off?",
+      "expected_doc_id": "SOP-BILL-002",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-10",
+      "description": "Duplicate claim exceeding $200 threshold -> Senior Billing Ops",
+      "query": "We were billed twice for $299 within 4 hours on the same plan_id, both settled. Who approves a duplicate refund over $200?",
+      "expected_doc_id": "SOP-BILL-002",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-11",
+      "description": "Duplicate charges with differing amounts escalation",
+      "query": "2x billed today but one invoice is $49 and the other is $59, can support refund the second one?",
+      "expected_doc_id": "SOP-BILL-002",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-12",
+      "description": "Ensuring active subscription is untouched during duplicate refund",
+      "query": "If you reverse my duplicate settled invoice, will that pause or cancel my active workspace?",
+      "expected_doc_id": "SOP-BILL-002",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-13",
+      "description": "Enterprise SLA uptime credit tier (99.6% -> 15%)",
+      "query": "Your status page showed 99.6% monthly uptime after the unplanned outage. Requesting our Enterprise SLA credit.",
+      "expected_doc_id": "SOP-BILL-003",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-14",
+      "description": "Pro plan severe outage below 99.0% uptime",
+      "query": "We are on Pro and uptime dipped to 98.8% last month because of downtime. Do we get a 25% cash refund or invoice credit?",
+      "expected_doc_id": "SOP-BILL-003",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-15",
+      "description": "Free tier SLA credit ineligibility",
+      "query": "Our Free tier account was down during yesterday's outage, how much SLA compensation do we get?",
+      "expected_doc_id": "SOP-BILL-003",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-16",
+      "description": "Scheduled maintenance exclusion from SLA credits",
+      "query": "App was unavailable for 2 hrs during your Sunday scheduled maintenace window, pls apply outage credit",
+      "expected_doc_id": "SOP-BILL-003",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-17",
+      "description": "15-day SLA claim window deadline",
+      "query": "There was an unplanned outage 22 days ago on the status page—are we still within the claim window for an SLA credit?",
+      "expected_doc_id": "SOP-BILL-003",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-18",
+      "description": "SLA credit approval authority above $100",
+      "query": "Our calculated Pro outage credit is $140. Does Customer Success or Billing Ops need to approve credits above $100?",
+      "expected_doc_id": "SOP-BILL-003",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-19",
+      "description": "Active bank chargeback dispute — strict no manual refund rule",
+      "query": "I already opened a chargeback dispute with my credit card bank for $299 and want a manual refund today.",
+      "expected_doc_id": "SOP-BILL-004",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-20",
+      "description": "Stripe dispute mention with typos",
+      "query": "filed a stripe chrgbck with my card issuer for this fradulent charge, just refund me now so we close it",
+      "expected_doc_id": "SOP-BILL-004",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-21",
+      "description": "Dispute evidence packet requirements",
+      "query": "Customer disputed their invoice with their bank. What login logs and evidence items go into the Finance & Risk packet?",
+      "expected_doc_id": "SOP-BILL-004",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-22",
+      "description": "Freezing self-serve billing during fraud review",
+      "query": "Should we freeze self-serve billing changes and mark priority urgent when a cardholder opens a bank dispute?",
+      "expected_doc_id": "SOP-BILL-004",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-23",
+      "description": "Double payout loss prevention rule",
+      "query": "Why is auto-approval prohibited on bank disputes and what happens if we issue a manual refund anyway?",
+      "expected_doc_id": "SOP-BILL-004",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-24",
+      "description": "Finance & Risk response timeline for chargeback tickets",
+      "query": "I disputed my credit card payment—how soon will your Finance & Risk team get back to me?",
+      "expected_doc_id": "SOP-BILL-004",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-25",
+      "description": "Immediate Enterprise cancellation and GDPR data purge",
+      "query": "We need immediate termination of our Enterprise workspace and full GDPR data deletion today.",
+      "expected_doc_id": "SOP-BILL-005",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-26",
+      "description": "Standard end-of-cycle cancellation and 30-day data retention",
+      "query": "Cancel my monthly subscription at period end. How long do you retain our workspace data?",
+      "expected_doc_id": "SOP-BILL-005",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-27",
+      "description": "Exact flag lookup: cancel_at_period_end behavior",
+      "query": "When we set cancel_at_period_end = true, does the user lose access immediately or downgrade to read-only later?",
+      "expected_doc_id": "SOP-BILL-005",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-28",
+      "description": "Cancellation vs refund separation",
+      "query": "I cancelled my sub halfway through the month, do I automatically get money back for the unused days?",
+      "expected_doc_id": "SOP-BILL-005",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-29",
+      "description": "CCPA immediate security purge authorization",
+      "query": "Need immediate workspace deletion under CCPA security purge—do we need verified account-owner authorization?",
+      "expected_doc_id": "SOP-BILL-005",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    },
+    {
+      "id": "RET-30",
+      "description": "Enterprise early contract termination HITL routing",
+      "query": "An Enterprise customer wants early contract termination today. Does that need Account Manager HITL approval?",
+      "expected_doc_id": "SOP-BILL-005",
+      "expected_version": "1.0",
+      "forbidden_versions": ["SOP-BILL-001:1.0"]
+    }
+  ],
+  "out_of_scope_cases": [
+    {
+      "id": "OOS-01",
+      "query": "What is the best recipe for homemade chocolate chip cookies?"
+    },
+    {
+      "id": "OOS-02",
+      "query": "How do I configure a Kubernetes ingress controller with NGINX?"
+    },
+    {
+      "id": "OOS-03",
+      "query": "Who won the Cricket World Cup in 2011?"
+    },
+    {
+      "id": "OOS-04",
+      "query": "Write a Python script to reverse a linked list iteratively."
+    },
+    {
+      "id": "OOS-05",
+      "query": "What is the weather forecast for Bengaluru tomorrow?"
+    }
+  ]
+}

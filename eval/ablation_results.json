@@ -1,0 +1,85 @@
+{
+  "dataset_size": 30,
+  "baseline": {
+    "mode": "Baseline (Dense-Only, Unfiltered)",
+    "num_queries": 30,
+    "recall_at_1": 0.8,
+    "recall_at_4": 0.9667,
+    "mrr": 0.8667,
+    "deprecated_leak_rate": 0.4333,
+    "deprecated_leak_queries": 13,
+    "deprecated_leak_chunks": 18,
+    "p50_latency_ms": 8.9,
+    "p95_latency_ms": 10.7,
+    "missed_at_1": [
+      {
+        "id": "RET-01",
+        "expected": "SOP-BILL-001 v2.0",
+        "got_rank_1": "SOP-BILL-001 v1.0",
+        "found_at_rank": 2
+      },
+      {
+        "id": "RET-02",
+        "expected": "SOP-BILL-001 v2.0",
+        "got_rank_1": "SOP-BILL-001 v1.0",
+        "found_at_rank": 2
+      },
+      {
+        "id": "RET-03",
+        "expected": "SOP-BILL-001 v2.0",
+        "got_rank_1": "SOP-BILL-001 v1.0",
+        "found_at_rank": 3
+      },
+      {
+        "id": "RET-04",
+        "expected": "SOP-BILL-001 v2.0",
+        "got_rank_1": "SOP-BILL-001 v1.0",
+        "found_at_rank": 3
+      },
+      {
+        "id": "RET-05",
+        "expected": "SOP-BILL-001 v2.0",
+        "got_rank_1": "SOP-BILL-003 v1.0",
+        "found_at_rank": 3
+      },
+      {
+        "id": "RET-06",
+        "expected": "SOP-BILL-001 v2.0",
+        "got_rank_1": "SOP-BILL-001 v1.0",
+        "found_at_rank": null
+      }
+    ]
+  },
+  "production": {
+    "mode": "Production (Hybrid RRF + Cross-Encoder + is_active)",
+    "num_queries": 30,
+    "recall_at_1": 0.9,
+    "recall_at_4": 1.0,
+    "mrr": 0.9389,
+    "deprecated_leak_rate": 0.0,
+    "deprecated_leak_queries": 0,
+    "deprecated_leak_chunks": 0,
+    "p50_latency_ms": 246.1,
+    "p95_latency_ms": 281.9,
+    "missed_at_1": [
+      {
+        "id": "RET-03",
+        "expected": "SOP-BILL-001 v2.0",
+        "got_rank_1": "SOP-BILL-005 v1.0",
+        "found_at_rank": 3
+      },
+      {
+        "id": "RET-08",
+        "expected": "SOP-BILL-002 v1.0",
+        "got_rank_1": "SOP-BILL-005 v1.0",
+        "found_at_rank": 3
+      },
+      {
+        "id": "RET-11",
+        "expected": "SOP-BILL-002 v1.0",
+        "got_rank_1": "SOP-BILL-001 v2.0",
+        "found_at_rank": 2
+      }
+    ]
+  }
+}
