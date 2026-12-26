@@ -17,9 +17,9 @@ Instead of a free-form chatbot, the agent investigates billing tickets against a
 - **Hybrid RAG:** Qdrant (local), FastEmbed (`bge-small-en-v1.5`, `Qdrant/bm25`, `ms-marco-MiniLM-L-6-v2`)
 - **Tools & Storage:** MCP Python SDK v2 (`MCPServer`), SQLite
 - **API & UI:** FastAPI, Uvicorn, Streamlit
-- **Testing:** `pytest`, `anyio` ($0 offline verification suite)
+- **Testing:** `pytest`, `anyio` 
 
-## Retrieval Ablation Benchmark ($0 Cost, Local CPU)
+## Retrieval Ablation Benchmark 
 
 Benchmarked via `python -m eval.benchmark_ablation` across **30 noisy billing queries** (`eval/golden_cases.json`):
 
